@@ -281,6 +281,14 @@
           </select>
         </div>
         <div class="space-y-1">
+          <div class="flex items-center justify-between">
+            <label class="font-label-sm text-label-sm text-on-surface-variant block">Songs</label>
+            <span class="font-label-sm text-label-sm text-on-surface-variant" id="collection-song-count">0 / 20 selected</span>
+          </div>
+          <div class="max-h-48 overflow-y-auto bg-surface-container-high border border-white/10 rounded-lg divide-y divide-white/5" id="collection-song-picker"></div>
+          <p class="hidden font-body-md text-sm text-on-surface-variant text-center py-3" id="collection-song-picker-empty">Upload songs first, then add them here.</p>
+        </div>
+        <div class="space-y-1">
           <label class="font-label-sm text-label-sm text-on-surface-variant block" for="collection-cover">Cover Image</label>
           <img class="hidden mb-2 w-20 h-20 rounded-lg object-cover border border-white/10" id="collection-current-cover" />
           <input accept="image/*" class="w-full bg-surface-container-high border border-white/10 rounded-lg py-2.5 px-4 text-on-surface font-body-md file:mr-3 file:py-1 file:px-3 file:rounded-full file:border-0 file:bg-primary-container file:text-on-primary-container file:text-[13px]" id="collection-cover" type="file" />
@@ -1279,22 +1287,34 @@
         document.getElementById('collection-current-cover').classList.add('hidden');
         document.getElementById('collection-save-label').textContent = 'Create';
       }
+      collectionOriginalSongIds = new Set(
+        existingCollection ? allSongs.filter(s => s.collection_id === existingCollection.id).map(s => s.id) : []
+      );
+      renderCollectionSongPicker(existingCollection?.id || null);
       document.getElementById('collection-modal').classList.remove('hidden');
     }
     document.getElementById('new-collection-btn').addEventListener('click', () => openCollectionModal(null));
+    
+    
     document.getElementById('collection-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('collection-save-btn');
       const label = document.getElementById('collection-save-label');
       const banner = document.getElementById('collection-status-banner');
-      
       const { data: { session } } = await window.sb.auth.getSession();
       if (!session) return;
       const existingId = document.getElementById('collection-id').value || null;
       const title = document.getElementById('collection-title').value.trim();
       const type = document.getElementById('collection-type').value;
       const coverFile = document.getElementById('collection-cover').files[0];
+      const selectedIds = getSelectedSongIds();
       
+      if (selectedIds.length > getCollectionLimit()) {
+        banner.textContent = `A${type === 'ep' ? 'n' : ''} ${type.toUpperCase()} can only hold ${getCollectionLimit()} tracks. Uncheck a few songs.`;
+        banner.classList.remove('hidden');
+        banner.classList.add('bg-error-container', 'text-on-error-container');
+        return;
+      }
       btn.disabled = true;
       label.textContent = existingId ? 'Saving…' : 'Creating…';
       
@@ -1306,18 +1326,36 @@
           if (coverErr) throw coverErr;
           coverUrl = window.sb.storage.from('covers').getPublicUrl(coverPath).data.publicUrl;
         }
+        const removedIds = existingId ? [...collectionOriginalSongIds].filter(id => !selectedIds.includes(id)) : [];
+        const addedIds = selectedIds.filter(id => !collectionOriginalSongIds.has(id));
+        let collectionId = existingId;
+        
         if (existingId) {
+          // Remove first so a type change (e.g. album → EP) never trips the size limit mid-save
+          if (removedIds.length) {
+            const { error } = await window.sb.from('songs').update({ collection_id: null }).in('id', removedIds);
+            if (error) throw error;
+          }
           const updates = { title, type };
           if (coverUrl) updates.cover_url = coverUrl;
           const { error } = await window.sb.from('collections').update(updates).eq('id', existingId);
           if (error) throw error;
         } else {
-          const { error } = await window.sb.from('collections').insert({ artist_id: session.user.id, title, type, cover_url: coverUrl });
+          const { data, error } = await window.sb.from('collections')
+            .insert({ artist_id: session.user.id, title, type, cover_url: coverUrl })
+            .select('id').single();
+          if (error) throw error;
+          collectionId = data.id;
+        }
+        
+        if (addedIds.length) {
+          const { error } = await window.sb.from('songs').update({ collection_id: collectionId }).in('id', addedIds);
           if (error) throw error;
         }
         
         document.getElementById('collection-modal').classList.add('hidden');
         document.getElementById('manage-collection-modal').classList.add('hidden');
+        await loadSongs();
         loadCollections();
       } catch (err) {
         banner.textContent = err.message;
@@ -1328,6 +1366,69 @@
         label.textContent = existingId ? 'Save Changes' : 'Create';
       }
     });
+    
+    
+    let collectionOriginalSongIds = new Set();
+    function getCollectionLimit() {
+      return document.getElementById('collection-type').value === 'album' ? 20 : 10;
+    }
+    function getSelectedSongIds() {
+      return [...document.querySelectorAll('.collection-song-checkbox:checked')].map(cb => cb.value);
+    }
+    function updateCollectionSongCount() {
+      const count = getSelectedSongIds().length;
+      const limit = getCollectionLimit();
+      const el = document.getElementById('collection-song-count');
+      el.textContent = `${count} / ${limit} selected`;
+      el.classList.toggle('text-error', count > limit);
+      el.classList.toggle('text-on-surface-variant', count <= limit);
+    }
+    function renderCollectionSongPicker(editingCollectionId) {
+      const picker = document.getElementById('collection-song-picker');
+      const empty = document.getElementById('collection-song-picker-empty');
+      picker.innerHTML = '';
+      empty.classList.toggle('hidden', allSongs.length > 0);
+      
+      allSongs.forEach(song => {
+        const inThis = !!editingCollectionId && song.collection_id === editingCollectionId;
+        const inOther = !!song.collection_id && song.collection_id !== editingCollectionId;
+        
+        const row = document.createElement('label');
+        row.className = `flex items-center gap-3 px-3 py-2 ${inOther ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:bg-surface-container-low/60'}`;
+        
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.className = 'collection-song-checkbox accent-[#ff5c00]';
+        checkbox.value = song.id;
+        checkbox.checked = inThis;
+        checkbox.disabled = inOther;
+        checkbox.addEventListener('change', () => {
+          if (getSelectedSongIds().length > getCollectionLimit()) checkbox.checked = false;
+          updateCollectionSongCount();
+        });
+        
+        const img = document.createElement('img');
+        img.className = 'w-8 h-8 rounded object-cover shrink-0';
+        img.src = song.cover_url || '';
+        const title = document.createElement('span');
+        title.className = 'flex-1 min-w-0 text-sm text-on-surface truncate';
+        title.textContent = song.title;
+        
+        row.append(checkbox, img, title);
+        
+        if (inOther) {
+          const other = allCollections.find(c => c.id === song.collection_id);
+          const note = document.createElement('span');
+          note.className = 'text-[11px] text-on-surface-variant shrink-0';
+          note.textContent = `in ${other?.title || 'another collection'}`;
+          row.appendChild(note);
+        }
+        picker.appendChild(row);
+      });
+      updateCollectionSongCount();
+    }
+    document.getElementById('collection-type').addEventListener('change', updateCollectionSongCount);
+    
     
     
     async function openManageCollectionModal(collectionId) {
