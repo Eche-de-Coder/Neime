@@ -1,0 +1,17 @@
+{
+  "name": "neime",
+  "version": "1.0.0",
+  "description": "Neime - Discover Music, Artists & New Releases",
+  "main": "index.html",
+  "scripts": {
+    "dev": "echo 'Development server not configured'",
+    "build": "echo 'Build completed'",
+    "lint": "echo 'No linting configured'"
+  },
+  "keywords": ["music", "discovery", "artists"],
+  "author": "Neime",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  }
+}
