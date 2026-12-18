@@ -279,6 +279,8 @@
     owned ? window.playSong(song) : openBuyModal(song);
   }
   
+  window.Purchase = { handlePlayClick, hasPurchased, openBuyModal };
+  
   async function continueAfterAuth(song) {
     const { data: { session } } = await window.sb.auth.getSession();
     if (!session) return;
