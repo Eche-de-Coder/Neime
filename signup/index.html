@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html class="dark" lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -308,6 +309,7 @@
   </main>
   
   <script src="../js/config.js"></script>
+  <script src="../js/auth-modal.js"></script>
   <script>
     let currentRole = 'user';
     
@@ -393,7 +395,7 @@
       submitBtn.disabled = true;
       submitLabel.textContent = 'Creating account…';
       
-      const { data, error } = await window.sb.auth.signUp({
+      /**const { data, error } = await window.sb.auth.signUp({
         email,
         password,
         options: {
@@ -411,9 +413,26 @@
       }
       
       showStatus('Account created! Check your email to confirm, then log in.', false);
-      document.getElementById('signup-form').reset();
+      document.getElementById('signup-form').reset();**/
+      const { data, error } = await window.sb.auth.signUp({
+        email,
+        password,
+        options: { data: metadata }
+      });
+      
+      submitBtn.disabled = false;
+      submitLabel.textContent = 'Create Account';
+      
+      if (error) { showStatus(error.message, true); return; }
+      
+      if (data.session) { window.location.href = '../index.html'; return; }
+      
+      window.AuthModal.openVerify({
+        email,
+        onSuccess: () => { window.location.href = '../index.html'; }
+      });
     });
-
+    
     const passwordInput = document.getElementById('password');
     const toggleBtn = document.getElementById('toggle-password');
     const toggleIcon = document.getElementById('toggle-password-icon');

@@ -189,9 +189,24 @@
   }
   
   async function buyCollection() {
-    const { data: { session } } = await window.sb.auth.getSession();
+    /**const { data: { session } } = await window.sb.auth.getSession();
     if (!session) {
       window.location.href = `../login?redirect=${encodeURIComponent(window.location.href)}`;
+      return;
+    }**/
+    if (!session) {
+      if (!window.AuthModal) {
+        window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
+        return;
+      }
+      window.AuthModal.open({
+        mode: 'signup',
+        subtitle: `Create an account to buy “${activeCollection.title}”`,
+        onSuccess: async () => {
+          await openModal(activeCollection.id);
+          buyCollection();
+        }
+      });
       return;
     }
     

@@ -209,8 +209,13 @@
       submitBtn.disabled = false;
       submitLabel.textContent = 'Sign In';
       
-      if (error) {
+      /**if (error) {
         showStatus(error.message, true);
+        return;
+      }**/
+      if (error?.code === 'email_not_confirmed') {
+        await window.sb.auth.resend({ type: 'signup', email });
+        window.AuthModal.openVerify({ email, onSuccess: () => { window.location.href = 'index.html'; } });
         return;
       }
       
@@ -230,7 +235,7 @@
         // window.location.href = '../homepage';
       }
     });
-
+    
     const passwordInput = document.getElementById('password');
     const toggleBtn = document.getElementById('toggle-password');
     const toggleIcon = document.getElementById('toggle-password-icon');

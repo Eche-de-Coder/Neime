@@ -229,7 +229,7 @@
     return !!data;
   }
   
-  async function handlePlayClick(song) {
+  /**async function handlePlayClick(song) {
     const { data: { session } } = await window.sb.auth.getSession();
     if (!session) {
       window.location.href = `../login?redirect=${encodeURIComponent(window.location.href)}`;
@@ -243,41 +243,7 @@
     owned ? window.playSong(song) : openBuyModal(song);
   }
   
-  /**async function payForSong() {
-    const { data: { session } } = await window.sb.auth.getSession();
-    if (!session) {
-      window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
-      return;
-    }
-    
-    const song = songBeingBought;
-    const handler = PaystackPop.setup({
-      key: window.PAYSTACK_PUBLIC_KEY,
-      email: session.user.email,
-      amount: Math.round(song.price * 100),
-      currency: 'NGN',
-      ref: `neime_${song.id}_${Date.now()}`,
-      callback: (response) => verifyAndUnlock(response.reference, song, session.user.id),
-      onClose: () => {}
-    });
-    handler.openIframe();
-  }
   
-  async function verifyAndUnlock(reference, song, buyerId) {
-    const { data, error } = await window.sb.functions.invoke('verify-paystack', {
-      body: { reference, song_id: song.id, buyer_id: buyerId }
-    });
-    
-    if (error || !data?.success) {
-      const message = await extractErrorMessage(error, data);
-      alert('Payment verification failed: ' + message);
-      return;
-    }
-    
-    closeBuyModal();
-    window.playSong(song);
-  }
-  **/
   window.Purchase = { handlePlayClick, hasPurchased, openBuyModal };
   
   
@@ -286,6 +252,61 @@
     const { data: { session } } = await window.sb.auth.getSession();
     if (!session) {
       window.location.href = `../login?redirect=${encodeURIComponent(window.location.href)}`;
+      return;
+    }
+    
+    const song = songBeingBought;
+    const txRef = `neime_${song.id}_${Date.now()}`;
+    
+    FlutterwaveCheckout({
+      public_key: window.FLW_PUBLIC_KEY,
+      tx_ref: txRef,
+      amount: song.price,
+      currency: 'NGN',
+      payment_options: 'card,ussd,banktransfer',
+      customer: { email: session.user.email },
+      customizations: { title: 'Neime', description: song.title },
+      callback: (response) => verifyAndUnlock(response.transaction_id, txRef, song, session.user.id),
+      onclose: () => {}
+    });
+  }**/
+  
+  async function handlePlayClick(song) {
+    const { data: { session } } = await window.sb.auth.getSession();
+    if (!session) { openBuyModal(song); return; }
+    if (session.user.id === song.artist_id) { window.playSong(song); return; }
+    const owned = await hasPurchased(session.user.id, song.id);
+    owned ? window.playSong(song) : openBuyModal(song);
+  }
+  
+  async function continueAfterAuth(song) {
+    const { data: { session } } = await window.sb.auth.getSession();
+    if (!session) return;
+    
+    if (session.user.id === song.artist_id || await hasPurchased(session.user.id, song.id)) {
+      closeBuyModal();
+      window.playSong(song);
+      return;
+    }
+    songBeingBought = song;
+    payForSong();
+  }
+  
+  async function payForSong() {
+    previewAudio.pause();
+    const { data: { session } } = await window.sb.auth.getSession();
+    
+    if (!session) {
+      if (!window.AuthModal) {
+        window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
+        return;
+      }
+      const song = songBeingBought;
+      window.AuthModal.open({
+        mode: 'signup',
+        subtitle: `Create an account to buy “${song.title}”`,
+        onSuccess: () => continueAfterAuth(song)
+      });
       return;
     }
     

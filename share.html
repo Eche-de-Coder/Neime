@@ -210,7 +210,14 @@
   
   <script src="../js/config.js"></script>
   <script src="../js/player.js"></script>
+  <script src="../js/auth-modal.js"></script>
   <script src="../js/purchase.js"></script>
+  <script>
+    window.va = window.va || function() {
+      (window.vaq = window.vaq || []).push(arguments);
+    };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
   <script>
     const ARTIST_SHARE_PERCENT = 85;
     
@@ -380,7 +387,7 @@
     });
     
     // ── Buy / Play ──
-    document.getElementById('action-btn').addEventListener('click', async () => {
+    /**document.getElementById('action-btn').addEventListener('click', async () => {
       if (!currentUser) {
         window.location.href = `../login?redirect=${encodeURIComponent(window.location.href)}`;
         return;
@@ -399,6 +406,42 @@
         callback: (response) => verifyAndUnlock(response.transaction_id, txRef),
         onclose: () => {}
       });
+    });**/
+    
+    function startCheckout() {
+      const txRef = `neime_${song.id}_${Date.now()}`;
+      FlutterwaveCheckout({
+        public_key: window.FLW_PUBLIC_KEY,
+        tx_ref: txRef,
+        amount: song.price,
+        currency: 'NGN',
+        payment_options: 'card,ussd,banktransfer',
+        customer: { email: currentUser.email },
+        customizations: { title: 'Neime', description: song.title },
+        callback: (response) => verifyAndUnlock(response.transaction_id, txRef),
+        onclose: () => {}
+      });
+    }
+    
+    async function afterAuth(session) {
+      currentUser = session.user;
+      const { data: purchase } = await window.sb.from('purchases').select('id').eq('buyer_id', currentUser.id).eq('song_id', song.id).maybeSingle();
+      owned = !!purchase || currentUser.id === song.artist_id;
+      updateActionButton();
+      owned ? window.playSong(song) : startCheckout();
+    }
+    
+    document.getElementById('action-btn').addEventListener('click', () => {
+      if (!currentUser) {
+        window.AuthModal.open({
+          mode: 'signup',
+          subtitle: `Create an account to buy “${song.title}”`,
+          onSuccess: afterAuth
+        });
+        return;
+      }
+      if (owned) { window.playSong(song); return; }
+      startCheckout();
     });
     
     async function verifyAndUnlock(transactionId, txRef) {
