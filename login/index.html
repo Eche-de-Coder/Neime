@@ -209,10 +209,10 @@
       submitBtn.disabled = false;
       submitLabel.textContent = 'Sign In';
       
-      /**if (error) {
+      if (error) {
         showStatus(error.message, true);
         return;
-      }**/
+      }
       if (error?.code === 'email_not_confirmed') {
         await window.sb.auth.resend({ type: 'signup', email });
         window.AuthModal.openVerify({ email, onSuccess: () => { window.location.href = 'index.html'; } });

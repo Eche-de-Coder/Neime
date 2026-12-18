@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neime — Nigeria's Direct-to-Fan Music Marketplace</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#ab897d",
+            "surface-bright": "#39393c",
+            "on-primary": "#5a1b00",
+            "inverse-on-surface": "#303033",
+            "secondary": "#e6feff",
+            "on-primary-container": "#521800",
+            "secondary-container": "#00f4fe",
+            "tertiary-container": "#a27aff",
+            "tertiary-fixed-dim": "#d1bcff",
+            "on-surface-variant": "#e4beb1",
+            "on-surface": "#e4e1e6",
+            "surface-container": "#1f1f22",
+            "primary-container": "#ff5c00",
+            "surface-variant": "#353438",
+            "primary-fixed": "#ffdbce",
+            "surface-dim": "#131316",
+            "on-primary-fixed": "#370e00",
+            "on-secondary-fixed": "#002021",
+            "on-tertiary": "#3c0090",
+            "on-tertiary-container": "#360083",
+            "on-error": "#690005",
+            "on-secondary-fixed-variant": "#004f53",
+            "inverse-surface": "#e4e1e6",
+            "surface-container-high": "#2a2a2d",
+            "surface-container-lowest": "#0e0e11",
+            "primary-fixed-dim": "#ffb59a",
+            "outline-variant": "#5b4137",
+            "tertiary": "#d1bcff",
+            "on-secondary-container": "#006c71",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed-variant": "#5700c9",
+            "surface-tint": "#ffb59a",
+            "background": "#131316",
+            "on-error-container": "#ffdad6",
+            "surface": "#131316",
+            "surface-container-low": "#1b1b1e",
+            "inverse-primary": "#a73a00",
+            "secondary-fixed": "#63f7ff",
+            "primary": "#ffb59a",
+            "on-primary-fixed-variant": "#802a00",
+            "surface-container-highest": "#353438",
+            "error-container": "#93000a",
+            "on-secondary": "#003739",
+            "secondary-fixed-dim": "#00dce5",
+            "tertiary-fixed": "#e9ddff",
+            "on-background": "#e4e1e6",
+            "on-tertiary-fixed": "#23005b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-padding-desktop": "40px",
+            "gutter": "24px",
+            "unit": "8px",
+            "section-gap": "48px",
+            "container-padding-mobile": "16px"
+          },
+          "fontFamily": {
+            "headline-md": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "display-xl": [
+              "Plus Jakarta Sans"
+            ],
+            "label-sm": [
+              "JetBrains Mono"
+            ],
+            "body-lg": [
+              "Hanken Grotesk"
+            ],
+            "price-display": [
+              "Hanken Grotesk"
+            ],
+            "headline-lg-mobile": [
+              "Plus Jakarta Sans"
+            ],
+            "body-md": [
+              "Hanken Grotesk"
+            ]
+          },
+          "fontSize": {
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "fontWeight": "700"
+              }
+            ],
+            "display-xl": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "800"
+              }
+            ],
+            "label-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.05em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-lg": [
+              "18px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "price-display": [
+              "20px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "fontWeight": "700"
+              }
+            ],
+            "body-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-surface">
+<!-- 1. Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-sm">
+<div class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop py-3 flex justify-between items-center w-full">
+<div class="flex items-center gap-10">
+<a class="flex items-center gap-2 hover:opacity-80 transition-opacity active:scale-95 transition-transform" href="#">
+<span class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shadow-[0_0_16px_rgba(255,92,0,0.4)]">
+<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 1;">graphic_eq</span>
+</span>
+<span class="font-display-xl text-headline-md font-extrabold text-primary tracking-tight">Neime</span>
+</a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-body-md text-body-md text-primary hover:opacity-80 transition-opacity" href="#discover">Discover</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#for-artists">For Artists</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#how-it-works">How It Works</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#contact">Contact Us</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Search" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined">search</span>
+</button>
+<a class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-body-md text-body-md hover:bg-surface-container-high transition-colors active:scale-95" href="#">Log in</a>
+<a class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-primary-container text-on-surface font-body-md text-body-md font-semibold shadow-[0_0_20px_rgba(255,92,0,0.3)] hover:opacity-90 transition-opacity active:scale-95" href="#">Get Started</a>
+</div>
+</div>
+</header>
+<main class="pt-28 pb-20">
+<!-- 2. Hero Section (2-column) -->
+<section class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop mb-20">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+<!-- Left Column -->
+<div class="lg:col-span-7 flex flex-col justify-center pt-4">
+<span class="font-label-sm text-label-sm text-secondary-container tracking-widest mb-4 inline-block">
+            NIGERIA'S DIRECT-TO-FAN MUSIC MARKETPLACE
+          </span>
+<h1 class="font-display-xl text-display-xl text-on-surface mb-6">
+            Support African artists. <span class="text-primary-container">Buy music directly.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-8">
+            Discover exclusive Nigerian &amp; African music, unlock songs straight from the creators who make them, and pay artists directly in Naira with zero middlemen.
+          </p>
+<div class="flex flex-wrap items-center gap-4 mb-12">
+<a class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-primary-container text-on-surface font-body-md text-body-md font-semibold shadow-[0_0_24px_rgba(255,92,0,0.35)] hover:opacity-90 transition-opacity active:scale-95" href="#discover">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+              Start listening
+            </a>
+<a class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body-md text-body-md font-semibold hover:border-primary transition-colors active:scale-95" href="#for-artists">
+              I'm an artist
+            </a>
+</div>
+<div class="grid grid-cols-3 gap-6 pt-6 border-t border-outline-variant/40">
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface">85%</div>
+<div class="font-body-md text-body-md text-on-surface-variant">of every sale to the artist</div>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface">₦0</div>
+<div class="font-body-md text-body-md text-on-surface-variant">to start on the Free tier</div>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface">Instant</div>
+<div class="font-body-md text-body-md text-on-surface-variant">Naira payouts</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Trending Now Card -->
+<div class="lg:col-span-5">
+<div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/30 shadow-lg">
+<div class="flex items-center justify-between mb-5">
+<div>
+<span class="font-label-sm text-label-sm text-primary tracking-wider block mb-1">MOST PLAYED</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Trending now</h2>
+</div>
+<a class="font-label-sm text-label-sm text-secondary-container hover:underline" href="#discover">See chart</a>
+</div>
+<div class="space-y-3 mb-6">
+<!-- Track 1 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors group">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-label-sm text-label-sm text-primary-container w-4 text-center">1</span>
+<img class="w-11 h-11 rounded-lg object-cover shrink-0" data-alt="Vibrant Nigerian Afrobeats album cover featuring a stylized silhouette bathed in warm sunset orange and deep obsidian shadows, modern minimalist graphic design with subtle Adire geometric patterns, sleek digital stage lighting aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA20ac96BLtNveLiutYy44ng0pNaA-uf0P3tpz78vGlongYCwmgq8j235l2ZpPYMeVj0XvHQ5NRZuchMMaZEbn5W-IB0_qVvlnPWyLuVeO4YRV_CxBjdIxWwJwHTOyDWXH2asW0PcvCULpkSYGfBVrTYAhC_54QDxAT5i2VZfX4_ZX84ni_rGYh_PuguZSC6JFLav7u5Bf0HGXm8SQScnghd8Aet8hqYlwVKLueiUE"/>
+<div class="min-w-0">
+<div class="font-body-md text-body-md font-semibold text-on-surface truncate">Lagos Midnight</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Adeyemi Sounds • Afrobeats</div>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">12,480</span>
+<button aria-label="Play Lagos Midnight" class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- Track 2 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors group">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant w-4 text-center">2</span>
+<img class="w-11 h-11 rounded-lg object-cover shrink-0" data-alt="Moody Alté music single artwork showing an abstract glowing electric teal neon wave over a dark matte charcoal background, contemporary Nigerian indie music aesthetic, high contrast studio photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpV33TX6wGKBFV7RAa7Mp7fEH0039jfKNEguDAU1Ttnk6xWSG_D2BT_19Af3lnb2o2JXRZvqyQ_czLZftOIMBNvb_HWpFUPC78K3qlbdXwlYhx6E-ly54GHbo_4Kd_yvK7wiq7QSmEeYrGhGkXg8ueZiCjHN4LEY8UmBL5vpFMJlImPIyxnYz3p1c6hHAVN2Yi5zGi4hfa7nDfQmzDjnHfgvY9_QnzuKPaMm-RZms"/>
+<div class="min-w-0">
+<div class="font-body-md text-body-md font-semibold text-on-surface truncate">Eko Rhythm</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Zariyah • Alté</div>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">10,920</span>
+<button aria-label="Play Eko Rhythm" class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- Track 3 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors group">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant w-4 text-center">3</span>
+<img class="w-11 h-11 rounded-lg object-cover shrink-0" data-alt="Dynamic Nigerian Highlife fusion album cover with golden brass instrument reflections on a deep dark surface, rich warm amber and sunset orange highlights, modern editorial music photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkesG8XJ8DNazpiOmOJmB5h0FbYFavOnWnMTSHYdidBpVaRFPSftOMMOnfmDANDhZU0OFCVybLCaxEkX3LBQS9qLazLd5RmSiUR4oDodgFuLTFy8jwYTXZONDUIO6PF2jkQYoAZsFlqmSzlLJEHQTWPb768mpuHB_D37zPW4qJ3KwyZN6W-VZCkBuTJzjuLTzSXdDD9OTd2EdgBbovCfcySIlXH40McNqD9AQJlrg"/>
+<div class="min-w-0">
+<div class="font-body-md text-body-md font-semibold text-on-surface truncate">Palm Wine Groove</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Kolawole • Highlife</div>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">9,340</span>
+<button aria-label="Play Palm Wine Groove" class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- Track 4 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors group">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant w-4 text-center">4</span>
+<img class="w-11 h-11 rounded-lg object-cover shrink-0" data-alt="Futuristic Afro-Soul cover art featuring a portrait lit by vibrant purple and sunset orange stage lights against a dark obsidian backdrop, sleek modern minimalism, crisp digital art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ4hwO-clGxS26vz6oRaXKc6r8uhT_qIwwG6aX8-Vl30gbr4OAmDMe7RgzoA7qkrdh26s_AqJdKx0_h2MnKDqTlibmuVKquDzKAxguIeCJPgBHdQjjVkjyvfTnLRPXAM0cvlSBndzzkFLkBtDW_WNfVcyYF3qVsrwKskc33YwPpFe2W7JVIGnKj0lbiPgBai3bpqLu8yz_t1ExcoQMpSKhMp68pmy4vBscKQs0bEk"/>
+<div class="min-w-0">
+<div class="font-body-md text-body-md font-semibold text-on-surface truncate">Victoria Island</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Tiwa Solar • Afro-Soul</div>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">8,715</span>
+<button aria-label="Play Victoria Island" class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- Track 5 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors group">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant w-4 text-center">5</span>
+<img class="w-11 h-11 rounded-lg object-cover shrink-0" data-alt="Energetic Amapiano and Afropop single cover with bold geometric Ankara-inspired shapes in sunset orange and electric teal on a dark charcoal canvas, high-energy nightlife aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH6_OFiazzQykTGDJJJzKSDDKyzkKEmpRmwrousm4yRLltJIoTxP0muFeuw9-qDDrYZ4iYn-7co75yDqyFDhdDnPPF8pnQ-vf-N7aaX81iPrs7kdmsjGeBakQMNQuuXpmEz_g6CM9GPZOuXgJoyfcvWg1slN_FZ-j-fDbm5755iiZhK0PW0_TEUPxR0YB-un56CPcXhLLeuhh47mjicSpfug-Ka7decjsKghz4fLs"/>
+<div class="min-w-0">
+<div class="font-body-md text-body-md font-semibold text-on-surface truncate">Suya &amp; Bass</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Femi Nova • Amapiano</div>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">7,890</span>
+<button aria-label="Play Suya &amp; Bass" class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+<a class="w-full py-3 rounded-full bg-primary-container text-on-surface font-body-md text-body-md font-semibold flex items-center justify-center hover:opacity-90 transition-opacity active:scale-95" href="#discover">
+              Explore all music
+            </a>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Genre Filter Pills + Fresh Drops ('New releases') -->
+<section class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop mb-24" id="discover">
+<!-- Genre Filter Pills -->
+<div class="flex overflow-x-auto no-scrollbar gap-4 pb-2 mb-8" id="genre-cards"><a class="w-48 h-28 flex-shrink-0 rounded-xl p-4 flex flex-col justify-end relative overflow-hidden group transition-transform hover:scale-[1.02]" href="#discover" style="background: radial-gradient(circle at 30% 25%, #ff5c00 0%, #5a1b00 45%, #1b1116 100%);"><div class="relative z-10"><h3 class="font-headline-md text-lg font-bold text-white leading-tight">Afrobeats</h3><p class="font-label-sm text-xs text-white/80 truncate">Adeyemi Sounds, Tiwa Solar</p></div></a><a class="w-48 h-28 flex-shrink-0 rounded-xl p-4 flex flex-col justify-end relative overflow-hidden group transition-transform hover:scale-[1.02]" href="#discover" style="background: radial-gradient(circle at 35% 30%, #8b5cf6 0%, #4c1d95 50%, #1e132b 100%);"><div class="relative z-10"><h3 class="font-headline-md text-lg font-bold text-white leading-tight">Afropop</h3><p class="font-label-sm text-xs text-white/80 truncate">Tiwa Solar, Adeyemi Sounds</p></div></a><a class="w-48 h-28 flex-shrink-0 rounded-xl p-4 flex flex-col justify-end relative overflow-hidden group transition-transform hover:scale-[1.02]" href="#discover" style="background: radial-gradient(circle at 60% 25%, #0ea5e9 0%, #1e3a8a 55%, #111827 100%);"><div class="relative z-10"><h3 class="font-headline-md text-lg font-bold text-white leading-tight">Alté</h3><p class="font-label-sm text-xs text-white/80 truncate">Zariyah, Femi Nova</p></div></a><a class="w-48 h-28 flex-shrink-0 rounded-xl p-4 flex flex-col justify-end relative overflow-hidden group transition-transform hover:scale-[1.02]" href="#discover" style="background: radial-gradient(circle at 30% 30%, #2563eb 0%, #1e293b 55%, #0f172a 100%);"><div class="relative z-10"><h3 class="font-headline-md text-lg font-bold text-white leading-tight">Hip-Hop</h3><p class="font-label-sm text-xs text-white/80 truncate">Biyi Tribe, Adeyemi Sounds</p></div></a><a class="w-48 h-28 flex-shrink-0 rounded-xl p-4 flex flex-col justify-end relative overflow-hidden group transition-transform hover:scale-[1.02]" href="#discover" style="background: radial-gradient(circle at 40% 30%, #d97706 0%, #7c2d12 55%, #1c1412 100%);"><div class="relative z-10"><h3 class="font-headline-md text-lg font-bold text-white leading-tight">Highlife</h3><p class="font-label-sm text-xs text-white/80 truncate">Kolawole, Tiwa Solar</p></div></a><a class="w-48 h-28 flex-shrink-0 rounded-xl p-4 flex flex-col justify-end relative overflow-hidden group transition-transform hover:scale-[1.02]" href="#discover" style="background: radial-gradient(circle at 65% 30%, #10b981 0%, #064e3b 55%, #0d1b18 100%);"><div class="relative z-10"><h3 class="font-headline-md text-lg font-bold text-white leading-tight">Afro-Soul</h3><p class="font-label-sm text-xs text-white/80 truncate">Tiwa Solar, Kolawole</p></div></a><a class="w-48 h-28 flex-shrink-0 rounded-xl p-4 flex flex-col justify-end relative overflow-hidden group transition-transform hover:scale-[1.02]" href="#discover" style="background: radial-gradient(circle at 35% 25%, #db2777 0%, #701a75 55%, #1f1124 100%);"><div class="relative z-10"><h3 class="font-headline-md text-lg font-bold text-white leading-tight">Amapiano</h3><p class="font-label-sm text-xs text-white/80 truncate">Femi Nova, Zariyah</p></div></a></div>
+<!-- Fresh Drops Header -->
+<div class="flex items-end justify-between mb-6">
+<div>
+<span class="font-label-sm text-label-sm text-primary tracking-wider block mb-1">FRESH DROPS</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">New releases</h2>
+</div>
+<a class="font-label-sm text-label-sm text-secondary-container hover:underline" href="#">View all</a>
+</div>
+<!-- 6-column Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+<!-- Card 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container-low mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Bold Nigerian Afrobeats single cover art featuring a young artist in sleek dark streetwear illuminated by dramatic sunset orange rim lighting, dark studio background, modern minimalist typography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCql9APV6Ul4tFgKoe8eNdZS_UqwO1t_vx8_OJDpe2P0wHQC57TEeU7Y5UoUlZOj-G-dPNlbYrwOvigiGBEllkmYUF4BErFANvlFz8hELjttr5oRpf66iHooH1YLq9NJhxtbb4m7rYkL7Ow9goOGhwCcgDf8yIyFik3tDyj74gTSzJhXw6U9_1ayusoqrPuTZxgE9MwKVa6K9vtULsHmkQelATsLI4WKoexLTUAR3g"/>
+<button aria-label="Play" class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-on-surface flex items-center justify-center shadow-[0_0_16px_rgba(255,92,0,0.4)] opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface truncate">Danfo Express</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Adeyemi Sounds</p>
+</div>
+<!-- Card 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container-low mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Minimalist Alté album cover with a glowing electric teal crescent moon over a dark obsidian Lagos skyline at night, atmospheric mist, futuristic Nigerian indie aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgMiVn18ErUnnYFo9gF-2j0BnVtFxZQAVUzQdG4C53Bb1zR-1oBoPeXjdHVQNyR2w4IkEEMrJEPk_h7-mQ8r9YzRk8sULY46EQKwuT1-wvckZrK_2CiMvBgD3SZpEmerqDwlTCAVQv7WQ3cUXi-7EdoKqj1neAYimkXTVfhiBeFhXAbT2EqISKX6eEC-VSTBK7VWyketebX7qhJZSf5CIZP4ROXeQAyj9Z0oe_21w"/>
+<button aria-label="Play" class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-on-surface flex items-center justify-center shadow-[0_0_16px_rgba(255,92,0,0.4)] opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface truncate">Ikoyi Nights</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Zariyah</p>
+</div>
+<!-- Card 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container-low mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="High-contrast Nigerian Hip-Hop album cover showing a vintage microphone bathed in warm amber and sunset orange stage spotlights, deep charcoal shadows, raw authentic energy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJM7bmlUtNuC3U-8aB3H_s6zOLWb2C6E8nLGPaTWsVWNzDuhaPUFeJ2t6oTGHoNaBOiyW8fz6frHXIaeWXjABWq0uRXgwxLCYmlSqu72uIIiEEue6vzerxw_dSMD9R9E4uJRR0jqTdgg8SodlxpIhI2YePX5xhibmWrfjTz4xsTY5M64GEGJr4I00OO2XjOGYEF-Ae76TIM4bE4zckKOIn-OhoT0nhNpAShi1wGaA"/>
+<button aria-label="Play" class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-on-surface flex items-center justify-center shadow-[0_0_16px_rgba(255,92,0,0.4)] opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface truncate">Third Mainland</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Biyi Tribe</p>
+</div>
+<!-- Card 4 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container-low mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Vibrant Afropop EP cover featuring abstract Nigerian Adire textile patterns in glowing sunset orange and violet purple on a matte black background, modern digital art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnx_Yxp8l6oTZzA16cTrCeuc4nOjo_kV_WxZXOq7qxgy30-isyY7EbvVKcw3OttJpLyvIVLiORfutpBArm9clD420KSgvOlYK7v9gtXbPYxtRf5mH51WZDa117h5FDsuh-KEdZxdEjGtk6ZEzySCKTVF5SPe-FPA_am02GoG_Ed7hbE0ly-zmH8J_Z5tOx-cfFGJc384-hwF4Ds_VAhxvxO2yhYYWSgCa8jW3GpOU"/>
+<button aria-label="Play" class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-on-surface flex items-center justify-center shadow-[0_0_16px_rgba(255,92,0,0.4)] opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface truncate">Zobo &amp; Gold</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Tiwa Solar</p>
+</div>
+<!-- Card 5 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container-low mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Sleek Amapiano single artwork with glossy 3D metallic soundwaves reflecting electric teal and sunset orange neon lights against a dark obsidian backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUaO7FGmmUnEcaXjQjQldX-bpO0Qw1jZWtQWfQwjaoz548K0TauEBe4cP90Sxs7NQhPJTi1Up5k2VZ6NcXxelmnURDTIQ7Iy5QgDV1kho0vMv7q9nueRgd6V0xNfi5F0IqEyRYcb-cBNBkeuyvAB-g2O6ocz2BR7sEjj7FaXDDqKv1kdGk0-zMToE-CQByzuYxiDhha8iYQuMwK_dZdqTxLJibeIG2T7Q47yB-Wz4"/>
+<button aria-label="Play" class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-on-surface flex items-center justify-center shadow-[0_0_16px_rgba(255,92,0,0.4)] opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface truncate">Lekki Toll</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Femi Nova</p>
+</div>
+<!-- Card 6 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container-low mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Warm Afro-Soul album cover with an acoustic guitar silhouette against a glowing sunset orange horizon, deep dark shadows, intimate live performance mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPvEwP1L21EFYuE4FPdOGxGJn-iS6tPi4TAvNqIC-fasuiYhMVMsy44212D4O2P7_jyugEboB2AtoeB56-uvi9WLiHDGhx4uX5KrjzkHClUsz36FelZURfDh5OnMIgWvxPr0IlkhubCrwmbPunCDTPSOOX35mU0hmkJ1TmmjQk9DsHFq_ofhOP6yF_k2i6bpETFUe4W4KymzyJr4wfwvgNiqTTDF0QSRSgoPVxTGU"/>
+<button aria-label="Play" class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-on-surface flex items-center justify-center shadow-[0_0_16px_rgba(255,92,0,0.4)] opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface truncate">Harmattan</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Kolawole</p>
+</div>
+</div>
+</section>
+<!-- 4. Why Neime Section (2-column) -->
+<section class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop mb-24">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<div class="lg:col-span-5">
+<span class="font-label-sm text-label-sm text-primary tracking-wider block mb-3">WHY NEIME</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">
+            We changed how music pays Nigerian musicians.
+          </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Traditional streaming pays African artists fractions of a cent. Neime routes every Naira directly from fan to creator — no middlemen, no mystery.
+          </p>
+</div>
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/30">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-container mb-4">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Direct monetization</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Fans pay, artists receive. Set your own prices for songs, albums, merch and tickets.</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/30">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary-container mb-4">
+<span class="material-symbols-outlined">public</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Built for Africa</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Local Naira payments, instant bank transfers, and mobile-first payouts across the continent.</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/30">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary mb-4">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Real fan connections</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Listeners become supporters who are directly invested in your creative journey.</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/30">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined">lock_open</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Own your audience</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">No algorithm controls your reach. Your fans are yours, permanently.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Dual Value Cards (2-column) -->
+<section class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop mb-24" id="for-artists">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Left Card: For Fans -->
+<div class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="font-display-xl text-display-xl text-on-surface">100%</span>
+<span class="font-body-md text-body-md text-on-surface-variant">of what you unlock is yours</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary-container tracking-wider block mb-2">FOR FANS</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-3">Music that actually means something.</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+              Stop feeding the algorithm. Start supporting the people behind the music you love.
+            </p>
+<ul class="space-y-3 mb-8">
+<li class="flex items-center gap-3 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary-container text-xl">check_circle</span>
+                Hear it first — exclusives before anywhere else
+              </li>
+<li class="flex items-center gap-3 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary-container text-xl">check_circle</span>
+                Own every song you buy, offline too
+              </li>
+<li class="flex items-center gap-3 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary-container text-xl">check_circle</span>
+                Tickets and merch straight from the artist
+              </li>
+</ul>
+</div>
+<div class="flex flex-wrap gap-3">
+<a class="px-6 py-3 rounded-full bg-surface-container-highest text-on-surface font-body-md text-body-md font-semibold hover:bg-surface-bright transition-colors" href="#discover">Start listening</a>
+<a class="px-6 py-3 rounded-full border border-outline-variant text-on-surface font-body-md text-body-md font-semibold hover:border-primary transition-colors" href="#">Get the app</a>
+</div>
+</div>
+<!-- Right Card: For Artists (Highlighted) -->
+<div class="bg-surface-container-low rounded-xl p-8 border border-primary-container/60 shadow-[0_0_40px_rgba(255,92,0,0.12)] flex flex-col justify-between relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-baseline gap-2 mb-4">
+<span class="font-display-xl text-display-xl text-primary-container">85%</span>
+<span class="font-body-md text-body-md text-on-surface-variant">goes to you, every sale</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary tracking-wider block mb-2">FOR ARTISTS</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-3">Your music. Your revenue. Your audience.</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+              Upload in minutes. Set your price. Start earning from day one — with full transparency and zero gatekeepers.
+            </p>
+<ul class="space-y-3 mb-8">
+<li class="flex items-center gap-3 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-xl">check_circle</span>
+                Sell songs, albums, merch and event tickets
+              </li>
+<li class="flex items-center gap-3 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-xl">check_circle</span>
+                Instant payouts to Nigerian bank accounts
+              </li>
+<li class="flex items-center gap-3 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-xl">check_circle</span>
+                Start free — upgrade when you're ready
+              </li>
+</ul>
+</div>
+<div class="flex flex-wrap gap-3 relative z-10">
+<a class="px-6 py-3 rounded-full bg-primary-container text-on-surface font-body-md text-body-md font-semibold shadow-[0_0_20px_rgba(255,92,0,0.3)] hover:opacity-90 transition-opacity" href="#">Upload your first track</a>
+<a class="px-6 py-3 rounded-full border border-outline-variant text-on-surface font-body-md text-body-md font-semibold hover:border-primary transition-colors" href="#">See pricing</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. How It Works (3-column cards) -->
+<section class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop mb-24" id="how-it-works">
+<div class="mb-8">
+<span class="font-label-sm text-label-sm text-primary tracking-wider block mb-2">HOW IT WORKS</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Simple. Direct. Powerful.</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<span class="font-display-xl text-display-xl text-surface-container-highest block mb-4">01</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Upload</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Artists upload tracks, set an unlock price in Naira, and go live in minutes.</p>
+</div>
+<span class="inline-block self-start px-3 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-primary">Artists</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<span class="font-display-xl text-display-xl text-surface-container-highest block mb-4">02</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Discover</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Fans preview 30 seconds of any track, follow artists, and find what's next.</p>
+</div>
+<span class="inline-block self-start px-3 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-secondary-container">Fans</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<span class="font-display-xl text-display-xl text-surface-container-highest block mb-4">03</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Unlock</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Fans buy the full track. 85% lands in the artist's balance — withdraw any time.</p>
+</div>
+<span class="inline-block self-start px-3 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-tertiary">Everyone</span>
+</div>
+</div>
+</section>
+<!-- 7. Artists to Follow -->
+<section class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop mb-24">
+<div class="flex items-end justify-between mb-8">
+<div>
+<span class="font-label-sm text-label-sm text-primary tracking-wider block mb-1">RISING ON NEIME</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Artists to follow</h2>
+</div>
+<a class="font-label-sm text-label-sm text-secondary-container hover:underline" href="#">View all</a>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
+<a class="group" href="#">
+<div class="w-32 h-32 mx-auto rounded-full overflow-hidden bg-surface-container-low border-2 border-outline-variant/30 group-hover:border-primary-container transition-colors mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Portrait of Nigerian Afrobeats artist Adeyemi Sounds in a sleek dark studio, illuminated by warm sunset orange rim lighting, confident expression, modern editorial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrz-WE2ezwCeGUcqcIF_S7ZmKqj63br-FtJyzmX_Vyk1sbUKn0J31t1O16XjFQIb6qYLLML7uM_Hz1HgKDBjUCKIku4wTrR4dGEZeKEfsXJiE01rWOSXPHe0W96ay81k1v8hl9sbxO96uTtO7HOnu2P-KEHKLcI3ZuZ1gHZeYd-K9FY7mtrjqkhYzNnky63foyzv7nkl8htnaN8CVlQ6X7J3ZEGMvCcdm1x0wDSl8"/>
+</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface">Adeyemi Sounds</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Afrobeats</div>
+</a>
+<a class="group" href="#">
+<div class="w-32 h-32 mx-auto rounded-full overflow-hidden bg-surface-container-low border-2 border-outline-variant/30 group-hover:border-primary-container transition-colors mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Portrait of Nigerian Highlife musician Kolawole holding a brass horn against a deep obsidian backdrop with subtle golden stage lighting, timeless artistic vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFnerVL7wdZBhKtMAP_XPBjwySw_w9DO16JCVPPoXAdic1Ln6imJ79PrmajbV_fT9HKLedCMj-YkUGIL0yATYsWE98EbceoG_R2Ftuljr2N2gibzUzSOrCmQ2s4OmHC2VGcEDTR4qsN_XvjDJ92eqQ3ysBQI4PKyPjErCGqWQv4bT36zolI-1WQPr8VP7TkLS7hphy9c4DksvCbKbCNDGuEm6ZClZBpJdN-GUqFKw"/>
+</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface">Kolawole</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Highlife</div>
+</a>
+<a class="group" href="#">
+<div class="w-32 h-32 mx-auto rounded-full overflow-hidden bg-surface-container-low border-2 border-outline-variant/30 group-hover:border-primary-container transition-colors mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Portrait of female Alté artist Zariyah wearing avant-garde sunglasses lit by cool electric teal neon light in a dark Lagos studio, futuristic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkYEcivZsbj1pzeCHmmvnuB2jHzFD_hIFmg8d2iRU4fLJP9yLNlW8YaEcTvoiHewRydfVNk9NfpzJkA1e2FBYvDs3vudCaL7l0SuK3vJN6M6weOvDHhwnHQ3C1K3ogW5FgBU-T-Fa8WMDec9qRl4NCvNz6F6Qv93UHhVfvs-HgKSniPuFeI40neYFyKUiyHYNvoW36VQxeaKiHRnw6sySWBkzWvxb7bqVADMkvTqA"/>
+</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface">Zariyah</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Alté</div>
+</a>
+<a class="group" href="#">
+<div class="w-32 h-32 mx-auto rounded-full overflow-hidden bg-surface-container-low border-2 border-outline-variant/30 group-hover:border-primary-container transition-colors mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Portrait of Nigerian Amapiano producer Femi Nova at a DJ console with glowing sunset orange and purple LED accents in a dark club setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCz0_nY2g55qYdMQ3FEvWR65fI16JAlIFNgg9q3XIusYqUT0JGBS3dIZXqX86uPpwMtIQzSOn0qIJ_n_sfkKzUBJZ3xf45Qp4JX6cP5MGSR0ppZ_J75HeRJZgZKuskJD4GzAGb0jixzH6B9kKypkv01be4YFPugODqFf9LQNMR3_PgFVBK81RjZ5U4SU6OK3wvAWhVmtriWzKog3SFHC2ODIZp5HFzSutPVDhKU-A"/>
+</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface">Femi Nova</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Amapiano</div>
+</a>
+<a class="group" href="#">
+<div class="w-32 h-32 mx-auto rounded-full overflow-hidden bg-surface-container-low border-2 border-outline-variant/30 group-hover:border-primary-container transition-colors mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Portrait of Nigerian Hip-Hop artist Biyi Tribe in dark streetwear with dramatic high-contrast studio lighting and subtle warm amber highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmLyZX3L9H-B0WWV1SUOn0RLa9TTTtwS82Xd9YKhdmxRSAPmfeF5nkw0zsUBw9v5aT04LNvHEDxQ86Rh2SSAlb94n797qVxPK0_3fWHV7sxK8DuQwu5zDkihB4apsE_VoYruqjICyOZYFMUXgFpnK6l5L-sXxFBGuBqaVrrQoKoT4eQAGgj5Rt6tieRMvnhjwJKKdFWNEboM_4kHiQSmyrdtDQHWqfyMNXO4GZJZg"/>
+</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface">Biyi Tribe</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Hip-Hop</div>
+</a>
+<a class="group" href="#">
+<div class="w-32 h-32 mx-auto rounded-full overflow-hidden bg-surface-container-low border-2 border-outline-variant/30 group-hover:border-primary-container transition-colors mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Portrait of Afro-Soul vocalist Tiwa Solar bathed in soft golden and sunset orange stage light against a deep dark background, soulful and elegant." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4NMp8EAJWOXnCjTL8ruJG8TV6hOTcdZuvv72R-hcvCJt5xUbXaxmiPOEXoVQAI6TX7pajB9BtLIJZWZD5W4F4mB5d7EEWRp6_dyHWbdMAlzxT1k8BQQxKVzDvTXl9kJPSJbWsxeuOZNJ0wSLLeTsswbUjbyNuOFpx8SJyeHevuJF_WTxjq6CbLJQCsFg43qXFxENLA4uA-3WLJMm8M1PLUtSUj1t_F9xyElMJ-KY"/>
+</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface">Tiwa Solar</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Afro-Soul</div>
+</a>
+</div>
+</section>
+<!-- 8. FAQ Section -->
+<section class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop mb-24">
+<div class="flex items-end justify-between mb-8">
+<div>
+<span class="font-label-sm text-label-sm text-primary tracking-wider block mb-1">FAQ</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Questions about Neime</h2>
+</div>
+<a class="font-label-sm text-label-sm text-secondary-container hover:underline" href="#">Help Center</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="faq-grid">
+<div class="faq-item bg-surface-container-low rounded-xl p-5 border border-outline-variant/30 cursor-pointer">
+<div class="flex items-center justify-between gap-4">
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">What is Neime?</h3>
+<span class="material-symbols-outlined text-on-surface-variant faq-icon transition-transform">remove</span>
+</div>
+<p class="faq-answer font-body-md text-body-md text-on-surface-variant mt-3">
+            Neime is Nigeria's direct-to-fan music marketplace. Fans discover African music, preview any track, and buy songs and albums straight from the artists who made them.
+          </p>
+</div>
+<div class="faq-item bg-surface-container-low rounded-xl p-5 border border-outline-variant/30 cursor-pointer">
+<div class="flex items-center justify-between gap-4">
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">How much do artists earn on Neime?</h3>
+<span class="material-symbols-outlined text-on-surface-variant faq-icon transition-transform">add</span>
+</div>
+<p class="faq-answer hidden font-body-md text-body-md text-on-surface-variant mt-3">
+            Artists keep 85% of every sale — whether it's a single track, an album, merch, or event tickets.
+          </p>
+</div>
+<div class="faq-item bg-surface-container-low rounded-xl p-5 border border-outline-variant/30 cursor-pointer">
+<div class="flex items-center justify-between gap-4">
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Is Neime free for artists?</h3>
+<span class="material-symbols-outlined text-on-surface-variant faq-icon transition-transform">add</span>
+</div>
+<p class="faq-answer hidden font-body-md text-body-md text-on-surface-variant mt-3">
+            Yes, it costs ₦0 to start on the Free tier. You can upload tracks and start earning immediately.
+          </p>
+</div>
+<div class="faq-item bg-surface-container-low rounded-xl p-5 border border-outline-variant/30 cursor-pointer">
+<div class="flex items-center justify-between gap-4">
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">How do I listen to music on Neime?</h3>
+<span class="material-symbols-outlined text-on-surface-variant faq-icon transition-transform">add</span>
+</div>
+<p class="faq-answer hidden font-body-md text-body-md text-on-surface-variant mt-3">
+            You can stream 30-second previews of any track for free on web or mobile, and unlock full songs for unlimited online and offline listening.
+          </p>
+</div>
+<div class="faq-item bg-surface-container-low rounded-xl p-5 border border-outline-variant/30 cursor-pointer">
+<div class="flex items-center justify-between gap-4">
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">How do artists get paid?</h3>
+<span class="material-symbols-outlined text-on-surface-variant faq-icon transition-transform">add</span>
+</div>
+<p class="faq-answer hidden font-body-md text-body-md text-on-surface-variant mt-3">
+            Earnings land in your Neime balance in Naira and can be withdrawn directly to any Nigerian bank account instantaneously.
+          </p>
+</div>
+<div class="faq-item bg-surface-container-low rounded-xl p-5 border border-outline-variant/30 cursor-pointer">
+<div class="flex items-center justify-between gap-4">
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Can I buy merch and event tickets on Neime?</h3>
+<span class="material-symbols-outlined text-on-surface-variant faq-icon transition-transform">add</span>
+</div>
+<p class="faq-answer hidden font-body-md text-body-md text-on-surface-variant mt-3">
+            Yes! Artists can list exclusive merchandise and live show tickets right alongside their music releases.
+          </p>
+</div>
+</div>
+</section>
+<!-- 9. Vision & Join the Movement Banner -->
+<section class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop mb-20">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="font-label-sm text-label-sm text-primary tracking-wider block mb-3">OUR VISION</span>
+<h2 class="font-display-xl text-display-xl text-on-surface mb-4">
+          African artists deserve more than streams. They deserve <span class="text-primary-container">ownership, fair pay and real connections.</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          Neime is building the infrastructure that empowers creators and transforms fans into true supporters — reshaping how music moves across Africa.
+        </p>
+</div>
+<div class="rounded-xl p-8 md:p-12 bg-gradient-to-r from-surface-container-low via-surface-container to-primary-container/20 border border-primary-container/40 flex flex-col md:flex-row items-center justify-between gap-6">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-2">Join the movement</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+            Whether you're an artist ready to monetize or a fan searching for your next obsession — Neime is where the connection begins.
+          </p>
+</div>
+<div class="flex flex-wrap gap-3 shrink-0">
+<a class="px-6 py-3 rounded-full bg-primary-container text-on-surface font-body-md text-body-md font-semibold shadow-[0_0_20px_rgba(255,92,0,0.3)] hover:opacity-90 transition-opacity" href="#discover">Start listening</a>
+<a class="px-6 py-3 rounded-full bg-surface-container-highest text-on-surface font-body-md text-body-md font-semibold hover:bg-surface-bright transition-colors" href="#for-artists">Start earning</a>
+</div>
+</div>
+</section>
+</main>
+<!-- 10. Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/30 pt-16 pb-12" id="contact">
+<div class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-outline-variant/30">
+<div class="md:col-span-4">
+<a class="flex items-center gap-2 mb-4" href="#">
+<span class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 1;">graphic_eq</span>
+</span>
+<span class="font-display-xl text-headline-md font-extrabold text-primary tracking-tight">Neime</span>
+</a>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+            Your Music. Your Fans. Your Earnings.
+          </p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">hello@neime.ng</p>
+</div>
+<div class="md:col-span-2">
+<h4 class="font-label-sm text-label-sm text-on-surface mb-4">PLATFORM</h4>
+<ul class="space-y-2.5 font-body-md text-body-md text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#discover">For Fans</a></li>
+<li><a class="hover:text-primary transition-colors" href="#for-artists">For Artists</a></li>
+<li><a class="hover:text-primary transition-colors" href="#how-it-works">How It Works</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Get Started</a></li>
+</ul>
+</div>
+<div class="md:col-span-2">
+<h4 class="font-label-sm text-label-sm text-on-surface mb-4">COMPANY</h4>
+<ul class="space-y-2.5 font-body-md text-body-md text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">About Neime</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Help Center</a></li>
+<li><a class="hover:text-primary transition-colors" href="#contact">Contact Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div class="md:col-span-2">
+<h4 class="font-label-sm text-label-sm text-on-surface mb-4">CREATORS</h4>
+<ul class="space-y-2.5 font-body-md text-body-md text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Artist Agreement</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Creator Monetization</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Payout &amp; Earnings</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Community Guidelines</a></li>
+</ul>
+</div>
+<div class="md:col-span-2">
+<h4 class="font-label-sm text-label-sm text-on-surface mb-4">LEGAL</h4>
+<ul class="space-y-2.5 font-body-md text-body-md text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Terms &amp; Conditions</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Cookie Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#contact">Contact Us</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-label-sm text-label-sm text-on-surface-variant">
+<span>© 2025 Neime Music Ltd. Lagos, Nigeria.</span>
+<span>Built for African Music.</span>
+</div>
+</div>
+</footer>
+<script>
+    // Genre pill active state toggle
+    const pills = document.querySelectorAll('.genre-pill');
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => {
+          p.classList.remove('bg-primary-container', 'text-on-surface');
+          p.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        pill.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        pill.classList.add('bg-primary-container', 'text-on-surface');
+      });
+    });
+
+    // FAQ accordion toggle
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const answer = item.querySelector('.faq-answer');
+        const icon = item.querySelector('.faq-icon');
+        const isHidden = answer.classList.contains('hidden');
+        if (isHidden) {
+          answer.classList.remove('hidden');
+          icon.textContent = 'remove';
+        } else {
+          answer.classList.add('hidden');
+          icon.textContent = 'add';
+        }
+      });
+    });
+  </script>
+</body></html>
