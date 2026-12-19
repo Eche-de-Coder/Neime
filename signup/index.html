@@ -443,6 +443,12 @@
       toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
       toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
     });
+
+    const urlRole = new URLSearchParams(window.location.search).get('role');
+    console.log('URL role param:', urlRole); // temporary debug – remove later
+    if (urlRole === 'artist') {
+      setRole('artist');
+    }
   </script>
 </body>
 
